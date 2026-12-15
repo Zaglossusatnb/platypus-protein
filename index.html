@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Monotreme lactation protein (MLP) from platypus and echidna milk, made by precision fermentation as a food ingredient: what it is, why it does not exist yet, and what the first phase tests.">
+<title>Platypus milk protein</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,600;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one narrow reading column, lab-notebook rhythm — mono eyebrows, hairline rules, a single data block */
+  :root {
+    --paper: #fbfbf8;
+    --raise: #f3f4f0;
+    --ink: #16201e;
+    --muted: #5e6c69;
+    --accent: #0e6b61;
+    --line: #e0e4df;
+
+    --display: "Newsreader", Georgia, "Times New Roman", serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0e1413;
+      --raise: #161e1d;
+      --ink: #e7ebe8;
+      --muted: #97a5a1;
+      --accent: #54b9ad;
+      --line: #25302e;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0e1413;
+    --raise: #161e1d;
+    --ink: #e7ebe8;
+    --muted: #97a5a1;
+    --accent: #54b9ad;
+    --line: #25302e;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.1rem, 7vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    margin: 0 0 0.75rem;
+    text-wrap: balance;
+  }
+  p { margin: 0 0 1rem; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.6rem;
+  }
+  .lede {
+    font-family: var(--display);
+    font-size: 1.22rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .meta {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  header { display: flex; flex-direction: column; gap: 1.25rem; }
+  header .rule { height: 2px; background: var(--accent); width: 3.5rem; }
+
+  section { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+
+  dl.spec {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    margin: 1.25rem 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.1rem 1rem;
+    background: var(--raise);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 1rem 1.1rem;
+  }
+  dl.spec dt { color: var(--muted); min-width: 0; }
+  dl.spec dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+  ul { margin: 0 0 1rem; padding-left: 1.1rem; }
+  li { margin-bottom: 0.45rem; }
+  li::marker { color: var(--muted); }
+
+  ol.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+  ol.timeline li { margin: 0; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem; }
+  ol.timeline .when {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    padding-top: 0.28em;
+  }
+  @media (max-width: 30rem) {
+    ol.timeline li { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  }
+
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+  .tier { border: 1px solid var(--line); border-radius: 3px; padding: 1.1rem 1.15rem; background: var(--raise); min-width: 0; }
+  .tier .amount {
+    font-family: var(--mono);
+    font-size: 1.45rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .tier .name { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.7rem; }
+  .tier p { font-size: 0.93rem; margin: 0; }
+
+  .pull {
+    border-left: 2px solid var(--accent);
+    padding-left: 1.1rem;
+    margin: 1.4rem 0 0;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  footer { border-top: 1px solid var(--line); padding-top: 1.6rem; color: var(--muted); font-size: 0.9rem; }
+  footer .contact { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); user-select: all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Research funding brief</p>
+    <h1>A milk protein from an egg-laying mammal</h1>
+    <div class="rule"></div>
+    <p class="lede">The platypus makes a protein no one has ever produced. I want to make it by fermentation, and the first thing to find out is whether a microbe can make it at all.</p>
+    <p class="meta">Yaroslav Shliakhov · Campinas, São Paulo, Brazil · December 2026</p>
+  </header>
+
+  <section>
+    <p class="eyebrow">The protein</p>
+    <h2>Monotreme lactation protein</h2>
+    <p>It is one of the major secreted proteins in the milk of the platypus and the short-beaked echidna — the only egg-laying mammals alive. Its structure, solved in 2018, turned out to be a fold that had not been seen in any other protein.</p>
+    <dl class="spec">
+      <dt>Length</dt><dd>359 aa</dd>
+      <dt>Signal peptide</dt><dd>17 residues</dd>
+      <dt>Mass</dt><dd>38.4 kDa</dd>
+      <dt>Isoelectric point</dt><dd>5.60</dd>
+      <dt>Share of milk-cell transcripts</dt><dd>4.1% platypus · 6.8% echidna</dd>
+      <dt>Platypus vs echidna form</dt><dd>82% identical</dd>
+    </dl>
+    <p style="margin-top:1.1rem">Described in <em>Genome Biology and Evolution</em> in 2014 and in <em>Acta Crystallographica F</em> in 2018. The sequence and the structures have been public ever since, which also means nobody holds a patent on the molecule — I checked.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">The gap</p>
+    <h2>Why it does not exist as an ingredient</h2>
+    <ul>
+      <li>Monotremes are protected animals. Their milk cannot be collected at any useful scale, and nobody proposes to.</li>
+      <li>The protein has only ever been made in mammalian cell culture, in research quantities, to study it.</li>
+      <li>No food-grade microbial production of it exists anywhere, and no company in any country sells it.</li>
+    </ul>
+    <p>So this is not a cheaper version of something that already exists. It would be the first protein from an egg-laying mammal made by fermentation for food.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">The experiment</p>
+    <h2>What the first phase tests</h2>
+    <p>Two production hosts with established food-safety precedent are built in parallel — a yeast and a filamentous fungus — and compared. Three questions, in order: does the protein appear, is it the right protein, and how much of it is there.</p>
+    <ul>
+      <li><strong>Identity</strong> by mass spectrometry, including the N-terminal peptide, which proves the signal peptide was cut in the right place. No antibody for this protein exists, so immunodetection is not an option.</li>
+      <li><strong>Quantity</strong> by two independent methods. A number is reported only when both agree.</li>
+      <li><strong>Mass balance</strong> across four fractions, which separates three failures that a single yield figure confuses: not expressed, expressed but not secreted, secreted but degraded. Each has a different fix, and nine months is enough for one correct diagnosis.</li>
+      <li><strong>Controls</strong> include a protein the laboratory already expresses at a known yield, run in the same batch — so a negative result means something.</li>
+    </ul>
+    <p>Decision gates at months 4, 6 and 9, with a second redesign cycle budgeted in case the first fails.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Progress</p>
+    <h2>Where it stands, at zero cost</h2>
+    <ol class="timeline">
+      <li><span class="when">Aug 2026</span><span>Started from the published literature on monotreme milk proteins.</span></li>
+      <li><span class="when">Oct 2026</span><span>Approached a research group at the University of Campinas with the relevant expertise in fungal protein expression. First meeting on 14 October.</span></li>
+      <li><span class="when">4 Nov 2026</span><span>Mutual non-disclosure agreement signed with the group.</span></li>
+      <li><span class="when">Nov 2026</span><span>The group proposed the experimental design. A US food-regulatory consultancy issued a written quotation for the full approval route.</span></li>
+      <li><span class="when">Dec 2026</span><span>Freedom-to-operate search completed. The written pre-proposal submitted in November is now under review by the research group.</span></li>
+      <li><span class="when">Ongoing</span><span>Nine fine-dining restaurants and specialist importers contacted in São Paulo and the United States; three replied. A two-Michelin-star kitchen set out its criteria in full and declined at this stage — the most useful answer received, and the one that reshaped the plan.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="eyebrow">The ask</p>
+    <h2>What a grant buys</h2>
+    <p>Brazil's state research foundation runs a non-dilutive programme that would pay for the science itself — roughly US$ 317,000 across two phases, no equity. The project qualifies. It has one entry condition I cannot meet with no money: a qualified scientist must be a partner in the company, full time, <em>before</em> any funding exists, and approval takes about four months. Nobody can be asked to leave a position and wait unpaid.</p>
+    <div class="tiers">
+      <div class="tier">
+        <span class="name">Tier A · bridge</span>
+        <span class="amount">$14,900</span>
+        <p>Six months of bridge pay for the lead scientist at the public stipend rate, company formation and first-year upkeep, gene synthesis and constructs.</p>
+      </div>
+      <div class="tier">
+        <span class="name">Tier B · answers</span>
+        <span class="amount">$72,500</span>
+        <p>Tier A plus a pilot expression run bought as a laboratory service, and the US regulatory feasibility assessment — the two experiments that settle whether this is viable at all.</p>
+      </div>
+    </div>
+    <p class="pull">Tier A is about 21× leverage: fifteen thousand dollars opens the door to three hundred thousand of non-dilutive public funding, and buys the first real data.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Honesty</p>
+    <h2>What I do not claim</h2>
+    <ul>
+      <li><strong>No health claim.</strong> The 2014 paper reports selective antibacterial activity in laboratory conditions. That is published science, not a product claim, and the regulatory route deliberately avoids making one.</li>
+      <li><strong>The molecule is free to everyone.</strong> It cannot be patented, including by me. What can be defended is the strain, the process, the data and the regulatory dossier.</li>
+      <li><strong>The market has not said yes.</strong> One serious kitchen has already said the story alone is not enough, and it was right. Until there is something to taste, nobody in this channel will commit.</li>
+      <li><strong>It may not work.</strong> The protein may not express in a microbe at a useful level, or the US safety route may turn out to require the slow and expensive path rather than the fast one. Both are answerable within a year, and both are worth knowing.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Yaroslav Shliakhov · Campinas, São Paulo, Brazil</p>
+    <p class="contact">shlyakhov.yaroslav@gmail.com</p>
+  </footer>
+</div>
+</body>
+</html>
